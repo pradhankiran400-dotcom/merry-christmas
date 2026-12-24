@@ -1,0 +1,21 @@
+# Dependencies & local runtimes
+node_modules/
+frontend/node_modules/
+frontend/.next/
+backend/.venv/
+__pycache__/
+*.py[cod]
+
+# Local databases & env secrets
+*.db
+*.sqlite3
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

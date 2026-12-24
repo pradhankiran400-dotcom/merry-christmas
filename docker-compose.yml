@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: madeforyou
+      POSTGRES_PASSWORD: madeforyou_dev_password
+      POSTGRES_DB: madeforyou
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://madeforyou:madeforyou_dev_password@postgres:5432/madeforyou
+      ALLOWED_ORIGINS: http://localhost:3000
+      SECRET_KEY: local-dev-secret-change-in-prod
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:

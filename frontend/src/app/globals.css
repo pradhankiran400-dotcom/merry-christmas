@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ivory: #F5F2E9;
+  --fg-forest: #204537;
+  --accent-blush: #E8B9B7;
+  --accent-chocolate: #704A35;
+  --accent-gold: #C8A45D;
+}
+
+html,
+body {
+  background-color: var(--bg-ivory);
+  color: var(--fg-forest);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #E8B9B7;
+  color: #204537;
+}
+
+/* Soft subtle paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(112, 74, 53, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F2E9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6CEBC;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A45D;
+}
